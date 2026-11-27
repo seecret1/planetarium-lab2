@@ -1,0 +1,7 @@
+route,clients,average_seconds,server_connections,waiting_clients_observed
+direct,1,11.073,1,0
+direct,4,12.318,4,0
+direct,8,13.869,8,0
+pgbouncer,1,11.001,1,0
+pgbouncer,4,13.668,4,0
+pgbouncer,8,22.517,4,3

@@ -1,10 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="SqlDialectMappings">
+    <file url="file://$PROJECT_DIR$/00_create_database.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/03_checks.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/04_query_plans_BEFORE_indexes.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/05_create_indexes.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/06_query_plans_AFTER_indexes.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/07_pgbouncer_monitoring.sql" dialect="PostgreSQL" />
     <file url="file://$PROJECT_DIR$/docker/init/00_create_role_and_databases.sql" dialect="PostgreSQL" />
     <file url="file://$PROJECT_DIR$/sql/report.sql" dialect="PostgreSQL" />
     <file url="file://$PROJECT_DIR$/sql/schema.sql" dialect="PostgreSQL" />
     <file url="file://$PROJECT_DIR$/sql/transactions-and-heap/04_transaction_ids.sql" dialect="PostgreSQL" />
     <file url="file://$PROJECT_DIR$/sql/transactions-and-heap/05_heap_inspection.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/src/main/resources/db/migration/V6__create_analysis_indexes.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/src/main/resources/db/migration/V7__drop_analysis_indexes.sql" dialect="PostgreSQL" />
   </component>
 </project>

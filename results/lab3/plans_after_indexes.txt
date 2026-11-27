@@ -1,0 +1,59 @@
+SET
+                                                                       QUERY PLAN                                                                       
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..2.30 rows=50 width=24) (actual time=0.133..0.146 rows=50 loops=1)
+   Buffers: shared hit=1 read=3
+   ->  Index Only Scan using idx_booking_recent_success on booking  (cost=0.43..1021.37 rows=27254 width=24) (actual time=0.131..0.138 rows=50 loops=1)
+         Index Cond: (booked_at >= '2027-03-01 00:00:00'::timestamp without time zone)
+         Heap Fetches: 0
+         Buffers: shared hit=1 read=3
+ Settings: search_path = 'planetarium, public'
+ Planning:
+   Buffers: shared hit=209 read=5
+ Planning Time: 2.244 ms
+ Execution Time: 0.237 ms
+(11 rows)
+
+                                                                                       QUERY PLAN                                                                                       
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=4299.94..4299.99 rows=20 width=103) (actual time=64.281..64.295 rows=20 loops=1)
+   Buffers: shared hit=20429 read=132
+   ->  Sort  (cost=4299.94..4385.29 rows=34141 width=103) (actual time=64.277..64.288 rows=20 loops=1)
+         Sort Key: (count(*)) DESC, p.id
+         Sort Method: top-N heapsort  Memory: 29kB
+         Buffers: shared hit=20429 read=132
+         ->  HashAggregate  (cost=2879.35..3391.46 rows=34141 width=103) (actual time=63.447..63.935 rows=200 loops=1)
+               Group Key: p.id
+               Batches: 1  Memory Usage: 1585kB
+               Buffers: shared hit=20426 read=132
+               ->  Hash Join  (cost=943.03..2537.94 rows=34141 width=59) (actual time=38.522..56.837 rows=34400 loops=1)
+                     Hash Cond: (b.session_id = s.id)
+                     Buffers: shared hit=20426 read=132
+                     ->  Index Only Scan using idx_booking_recent_session on booking b  (cost=0.43..1125.89 rows=34141 width=8) (actual time=0.123..9.873 rows=34400 loops=1)
+                           Index Cond: (booked_at >= '2027-03-01 00:00:00'::timestamp without time zone)
+                           Heap Fetches: 0
+                           Buffers: shared hit=3 read=132
+                     ->  Hash  (cost=692.53..692.53 rows=20006 width=59) (actual time=37.967..37.973 rows=20006 loops=1)
+                           Buckets: 32768  Batches: 1  Memory Usage: 1867kB
+                           Buffers: shared hit=20423
+                           ->  Nested Loop  (cost=0.89..692.53 rows=20006 width=59) (actual time=0.131..25.858 rows=20006 loops=1)
+                                 Join Filter: (s.presenter_id = pr.person_id)
+                                 Buffers: shared hit=20423
+                                 ->  Merge Join  (cost=0.60..27.08 rows=205 width=59) (actual time=0.096..2.615 rows=205 loops=1)
+                                       Merge Cond: (pr.person_id = p.id)
+                                       Buffers: shared hit=8
+                                       ->  Index Only Scan using presenter_pkey on presenter pr  (cost=0.14..16.22 rows=205 width=4) (actual time=0.047..0.296 rows=205 loops=1)
+                                             Heap Fetches: 205
+                                             Buffers: shared hit=3
+                                       ->  Index Scan using person_pkey on person p  (cost=0.29..3739.49 rows=100213 width=55) (actual time=0.041..0.186 rows=213 loops=1)
+                                             Buffers: shared hit=5
+                                 ->  Index Scan using idx_session_presenter_id on planetarium_session s  (cost=0.29..2.02 rows=98 width=8) (actual time=0.007..0.094 rows=98 loops=205)
+                                       Index Cond: (presenter_id = p.id)
+                                       Buffers: shared hit=20415
+ Settings: search_path = 'planetarium, public'
+ Planning:
+   Buffers: shared hit=196
+ Planning Time: 2.675 ms
+ Execution Time: 67.510 ms
+(39 rows)
+

@@ -1,0 +1,2 @@
+"route","clients","repeat","elapsed_seconds","backend_results"
+"pgbouncer","8","1","27,722","7695||1; 10635||2; 10643||3; 10684||4; NOTICE:  No server connection available in postgres backend, client being queued; 7695||5; NOTICE:  No server connection available in postgres backend, client being queued; 10635||6; NOTICE:  No server connection available in postgres backend, client being queued; 10643||7; NOTICE:  No server connection available in postgres backend, client being queued; 10684||8"
