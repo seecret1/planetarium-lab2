@@ -8,6 +8,11 @@
     <file url="file://$PROJECT_DIR$/06_query_plans_AFTER_indexes.sql" dialect="PostgreSQL" />
     <file url="file://$PROJECT_DIR$/07_pgbouncer_monitoring.sql" dialect="PostgreSQL" />
     <file url="file://$PROJECT_DIR$/docker/init/00_create_role_and_databases.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/lab4/sql/04_integrity_checks.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/lab4/sql/05_partition_demo.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/lab4/sql/06_sharding_demo.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/lab4/sql/08_physical_replication_demo.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/lab4/sql/09_logical_replication_demo.sql" dialect="PostgreSQL" />
     <file url="file://$PROJECT_DIR$/sql/report.sql" dialect="PostgreSQL" />
     <file url="file://$PROJECT_DIR$/sql/schema.sql" dialect="PostgreSQL" />
     <file url="file://$PROJECT_DIR$/sql/transactions-and-heap/04_transaction_ids.sql" dialect="PostgreSQL" />

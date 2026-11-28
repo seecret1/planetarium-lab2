@@ -1,8 +1,6 @@
 -- Две вкладки pgAdmin, подключение к нужному физическому шарду.
 -- Пример использует A и сеанс 1000002.
 
--- Подготовка: создаёт тестовый сеанс с одним местом.
--- Выполнить один раз и оставить данные для двух сессий.
 SET search_path TO planetarium, public;
 INSERT INTO planetarium_session(
     id, presenter_id, title, starts_at, ends_at, capacity
