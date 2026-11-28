@@ -4,6 +4,10 @@ SELECT slot_name, slot_type, active, wal_status,
        pg_wal_lsn_diff(pg_current_wal_lsn(), restart_lsn) AS retained_wal_bytes
 FROM pg_replication_slots;
 
+SELECT p.pubname, schemaname, tablename
+FROM pg_publication p
+JOIN pg_publication_tables pt ON pt.pubname = p.pubname;
+
 -- Контрольная строка передаётся INSERT -> UPDATE -> DELETE.
 INSERT INTO planetarium.presenter(person_id, topic)
 VALUES (299999, 'Контроль логической репликации');
@@ -18,6 +22,11 @@ SELECT subname, pid, received_lsn, latest_end_lsn,
 FROM pg_stat_subscription;
 SELECT srrelid::regclass, srsubstate, srsublsn
 FROM pg_subscription_rel;
+
+SELECT
+    subname,
+    subenabled
+FROM pg_subscription;
 
 -- Опыт с паузой (B/planetarium_lookup):
 -- ALTER SUBSCRIPTION presenter_from_c DISABLE;

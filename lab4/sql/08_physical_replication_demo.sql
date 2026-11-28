@@ -14,9 +14,11 @@ SELECT pg_wal_replay_pause();
 SELECT pg_get_wal_replay_pause_state();
 
 -- На A изменить контрольную строку и COMMIT.
--- UPDATE planetarium.presenter
--- SET topic = topic || ' контроль'
--- WHERE person_id = 200001;
+UPDATE planetarium.presenter
+SET topic = 'Просто контроль'
+WHERE person_id = 200001;
+
+SELECT * FROM planetarium.presenter WHERE person_id = 200001;
 
 -- Сравнить строку на A и A_replica в новых транзакциях, затем на A_replica:
 SELECT pg_wal_replay_resume();
