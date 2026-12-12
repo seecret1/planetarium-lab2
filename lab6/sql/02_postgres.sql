@@ -1,0 +1,4 @@
+DROP DATABASE IF EXISTS lab6_restore WITH (FORCE);
+
+CREATE DATABASE lab6_restore
+OWNER postgres;
