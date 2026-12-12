@@ -1,0 +1,28 @@
+name: planetarium-lab6
+
+services:
+  db:
+    image: postgres:18
+    container_name: planetarium-lab6-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: planetarium_lab6
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      PGDATA: /var/lib/postgresql/18/docker
+      TZ: Europe/Moscow
+    ports:
+      - "5460:5432"
+    volumes:
+      - lab6_data:/var/lib/postgresql
+      - ./backup:/backup
+      - ./docker/workflow.sh:/scripts/workflow.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d planetarium_lab6"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 20s
+
+volumes:
+  lab6_data:

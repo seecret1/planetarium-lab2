@@ -1,0 +1,67 @@
+name: planetarium-lab5
+
+services:
+  cert-init:
+    image: postgres:18
+    container_name: planetarium-lab5-cert-init
+    user: root
+    restart: "no"
+    volumes:
+      - lab5_certs:/certs
+      - ./docker/cert-init.sh:/scripts/cert-init.sh:ro
+    entrypoint: ["/bin/bash", "/scripts/cert-init.sh"]
+
+  db:
+    image: postgres:18
+    container_name: planetarium-lab5-db
+    restart: unless-stopped
+    depends_on:
+      cert-init:
+        condition: service_completed_successfully
+    environment:
+      POSTGRES_DB: planetarium_lab5
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      PGDATA: /var/lib/postgresql/18/docker
+      TZ: Europe/Moscow
+    command:
+      - postgres
+      - -c
+      - listen_addresses=*
+      - -c
+      - ssl=on
+      - -c
+      - ssl_cert_file=/certs/server.crt
+      - -c
+      - ssl_key_file=/certs/server.key
+      - -c
+      - ssl_ca_file=/certs/ca.crt
+      - -c
+      - password_encryption=scram-sha-256
+      - -c
+      - hba_file=/etc/postgresql/lab5-pg_hba.conf
+      - -c
+      - log_connections=on
+      - -c
+      - log_disconnections=on
+      - -c
+      - log_min_error_statement=error
+    ports:
+      - "5450:5432"
+    volumes:
+      - lab5_data:/var/lib/postgresql
+      - lab5_certs:/certs:ro
+      - ./docker/init:/docker-entrypoint-initdb.d:ro
+      - ./docker/pg_hba.conf:/etc/postgresql/lab5-pg_hba.conf:ro
+      - ./docker/verify.sh:/scripts/verify.sh:ro
+      - ./sql:/lab5-sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d planetarium_lab5"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
+
+volumes:
+  lab5_data:
+  lab5_certs:
