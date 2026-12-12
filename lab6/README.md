@@ -29,6 +29,22 @@
 `postgres`. Для проверки используйте `sql/02_checks_working.sql` и
 `sql/03_checks_restore.sql`.
 
+## Отдельное создание резервной копии
+
+После создания `public.lab6_control` сохранить только эту таблицу в
+Custom-архив можно отдельной командой:
+
+```powershell
+.\lab6\scripts\backup.ps1
+```
+
+Скрипт сначала создаёт и проверяет временный архив, а затем безопасно заменяет
+`backup/lab6.dump`. При необходимости базу и таблицу можно указать явно:
+
+```powershell
+.\lab6\scripts\backup.ps1 -Database planetarium_lab6 -Table public.lab6_control -OutputFile lab6.dump
+```
+
 ## Повторная демонстрация восстановления
 
 ```powershell
@@ -36,6 +52,7 @@
 ```
 
 Команда создаст новую пустую базу и восстановит в неё сохранённый архив.
+Другой архив из каталога `backup` можно передать параметром `-DumpFile`.
 
 ## Ручная демонстрация в pgAdmin
 
